@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SM6 · Passive Voice — тренажёр</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1d1d1f;--y:#FFD400;--yl:#FFF6C2;--be:#1565d8;--v3:#e2530c;--ok:#1a8f4c;--bad:#d23030;--g:#f4f4f4}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.35;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+h1{font-size:clamp(26px,6vw,40px);font-weight:900;letter-spacing:-.5px;line-height:1.1}
+h1 span{background:var(--y);padding:2px 10px;border-radius:10px}
+.tag{font-size:14px;font-weight:800;background:var(--ink);color:var(--y);padding:7px 13px;border-radius:999px;white-space:nowrap}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+nav button{font:inherit;font-weight:800;font-size:14px;padding:11px 4px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer}
+nav button small{display:block;font-weight:600;font-size:11.5px;color:#666}
+nav button.on{background:var(--y)}
+nav button.on small{color:var(--ink)}
+.be{color:var(--be);font-weight:800}.v3{color:var(--v3);font-weight:800}
+.box{border:2.5px solid var(--ink);border-radius:18px;padding:16px 16px;margin-bottom:14px}
+.lbl{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#777;margin-bottom:9px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c{background:var(--g);border-radius:13px;padding:12px 14px}.c.p{background:var(--yl)}
+.c .n{font-size:13.5px;font-weight:800;margin-bottom:4px}
+.en{font-size:20px;font-weight:700}.ru{font-size:16px;color:#444}
+.ru b.hl{background:#FFE866;padding:0 4px;border-radius:5px;color:var(--ink)}
+.note{font-size:15.5px;color:#444;margin-top:8px}
+.formula{background:var(--y);border-radius:18px;padding:14px;margin-bottom:14px;text-align:center}
+.formula .f{font-size:34px;font-weight:900}.formula .t{font-size:15px;font-weight:600;margin-top:3px}
+.col{border:2.5px solid var(--ink);border-radius:18px;overflow:hidden}
+.col .h{background:var(--ink);color:#fff;padding:11px 14px}
+.col .h .a{font-size:18px;font-weight:900;color:var(--y)}.col .h .b{font-size:14px;font-weight:600}
+.col .in{padding:12px 14px}
+.fx{font-size:23px;font-weight:900;text-align:center;background:var(--yl);border-radius:11px;padding:8px 4px;margin-bottom:6px}
+.who{font-size:14px;color:#333;text-align:center;margin-bottom:8px}
+.ex{border-top:2px dashed #cfcfcf;padding:9px 0 3px;display:flex;gap:8px;align-items:flex-start}
+.ex>div{flex:1}.ex .en{font-size:18px}.ex .ru{font-size:15px}
+.snd{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:17px;cursor:pointer;line-height:1}
+.snd:active{background:var(--y)}
+.small p{margin-bottom:8px;font-size:17px}
+.go{display:block;width:100%;font:inherit;font-size:18px;font-weight:900;padding:14px;border:2.5px solid var(--ink);border-radius:14px;background:var(--y);color:var(--ink);cursor:pointer;margin-top:6px}
+.go.alt{background:#fff}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sub button{font:inherit;font-size:14.5px;font-weight:800;padding:9px 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.sub button.on{background:var(--ink);color:var(--y)}
+.intro{font-size:16px;color:#333;margin-bottom:12px}
+/* quiz */
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--y);width:0;transition:width .25s}
+.cnt{font-size:13.5px;font-weight:700;color:#666;margin-bottom:12px;display:flex;justify-content:space-between}
+.task{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#777;margin-bottom:8px}
+.q{font-size:clamp(21px,5vw,27px);font-weight:800;margin-bottom:6px}
+.q .gap{display:inline-block;min-width:74px;border-bottom:3px solid var(--ink);text-align:center;color:var(--be)}
+.q .vb{color:#777;font-weight:700}
+.hint{font-size:16px;color:#555;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.opts button{font:inherit;font-size:19px;font-weight:800;padding:14px 8px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer}
+.opts button:disabled{cursor:default;opacity:.55}
+.opts button.right{background:#d9f5e3;border-color:var(--ok);color:var(--ok);opacity:1}
+.opts button.wrong{background:#fde2e2;border-color:var(--bad);color:var(--bad);opacity:1}
+.fields{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fields label{flex:1;min-width:130px;font-size:13px;font-weight:800;color:#666}
+.fields input{display:block;width:100%;font:inherit;font-size:21px;font-weight:700;padding:11px 12px;border:2.5px solid var(--ink);border-radius:13px;margin-top:4px;color:var(--ink);background:#fff}
+.fields input.right{border-color:var(--ok);background:#d9f5e3}.fields input.wrong{border-color:var(--bad);background:#fde2e2}
+.fb{border-radius:14px;padding:13px 14px;margin-top:14px;font-size:16.5px;display:flex;gap:10px;align-items:flex-start}
+.fb>div{flex:1}
+.fb.ok{background:#d9f5e3}.fb.no{background:#fde2e2}
+.fb .t{font-weight:900;font-size:18px;margin-bottom:3px}
+.fb.ok .t{color:var(--ok)}.fb.no .t{color:var(--bad)}
+.fb .corr{font-weight:800;font-size:18px;margin:2px 0 4px}
+.res{text-align:center;padding:20px 6px}
+.res .big{font-size:54px;font-weight:900}.res .msg{font-size:19px;font-weight:700;margin:6px 0 16px}
+/* cards */
+.cardwrap{perspective:1200px;margin:6px auto 12px;max-width:520px}
+.card{position:relative;height:270px;cursor:pointer;transform-style:preserve-3d;transition:transform .45s}
+.card.fl{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border:3px solid var(--ink);border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;background:#fff}
+.face.back{transform:rotateY(180deg);background:var(--yl)}
+.face .w{font-size:46px;font-weight:900}
+.face .tap{font-size:13.5px;color:#777;margin-top:10px;font-weight:600}
+.forms{font-size:clamp(23px,6vw,31px);font-weight:900;line-height:1.3}
+.forms small{display:block;font-size:12.5px;font-weight:700;color:#777;letter-spacing:.5px}
+.f3{display:grid;grid-template-columns:repeat(3,auto);gap:4px 16px;justify-content:center}
+.pron{font-size:14px;color:#555;margin-top:6px;font-weight:600}
+.cbtns{display:flex;gap:12px;margin-top:14px;align-items:center}
+.rub{width:44px;height:44px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font:inherit;font-weight:900;font-size:14px;cursor:pointer;color:var(--ink)}
+.rub.on{background:var(--ink);color:var(--y)}
+.rutxt{min-height:24px;font-size:18px;font-weight:700;color:#333;margin-top:8px}
+.cnav{display:flex;gap:10px;align-items:center;justify-content:center;max-width:520px;margin:0 auto}
+.cnav button{flex:1;font:inherit;font-weight:800;font-size:16px;padding:12px;border:2.5px solid var(--ink);border-radius:13px;background:#fff;color:var(--ink);cursor:pointer}
+.cnav span{font-weight:800;min-width:60px;text-align:center}
+table.vt{width:100%;border-collapse:collapse;font-size:16px;margin-top:4px}
+table.vt td,table.vt th{padding:6px 6px;border-bottom:1.5px solid #e6e6e6;text-align:left}
+table.vt th{font-size:12.5px;text-transform:uppercase;color:#777}
+table.vt td:nth-child(3){color:var(--v3);font-weight:800}
+table.vt td:last-child{color:#555;font-size:14.5px}
+@media(max-width:640px){.two{grid-template-columns:1fr}nav button{font-size:12.5px}nav button small{font-size:10.5px}.card{height:250px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><span>PASSIVE VOICE</span></h1>
+  <div class="tag">Super Minds 6</div>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+</div>
+
+<script>
+/* ---------- DATA ---------- */
+const VERBS=[
+ {v1:"make",v2:"made",v3:"made",ru:"делать, изготавливать",wrong:["maked","maden","make"],
+  s:{a:"These toys",b:"in China.",ans:"are made",ru:"Эти игрушки делают в Китае.",why:"Так бывает всегда → Present. <b>Toys</b> — много → <b class='be'>are</b>."}},
+ {v1:"do",v2:"did",v3:"done",ru:"делать, выполнять",wrong:["did","doed","doned"],
+  s:{a:"The homework",b:"yesterday.",ans:"was done",ru:"Домашняя работа была сделана вчера.",why:"<b>Yesterday</b> → прошлое. <b>Homework</b> — одно → <b class='be'>was</b>."}},
+ {v1:"take",v2:"took",v3:"taken",ru:"брать; (о фото) снимать",wrong:["took","taked","tooken"],
+  s:{a:"This photo",b:"last summer.",ans:"was taken",ru:"Это фото было сделано прошлым летом.",why:"<b>Last summer</b> → прошлое. <b>Photo</b> — одно → <b class='be'>was</b>."}},
+ {v1:"give",v2:"gave",v3:"given",ru:"давать, дарить",wrong:["gave","gived","gaven"],
+  s:{a:"Presents",b:"at Christmas every year.",ans:"are given",ru:"Подарки дарят на Рождество каждый год.",why:"<b>Every year</b> → обычно → Present. <b>Presents</b> — много → <b class='be'>are</b>."}},
+ {v1:"find",v2:"found",v3:"found",ru:"находить",wrong:["finded","founded","fand"],
+  s:{a:"The treasure",b:"in 1985.",ans:"was found",ru:"Сокровище было найдено в 1985 году.",why:"<b>In 1985</b> → прошлое. <b>Treasure</b> — одно → <b class='be'>was</b>."}},
+ {v1:"tell",v2:"told",v3:"told",ru:"рассказывать, говорить (кому-то)",wrong:["telled","tolden","tell"],
+  s:{a:"This story",b:"to children every night.",ans:"is told",ru:"Эту историю рассказывают детям каждый вечер.",why:"<b>Every night</b> → обычно → Present. <b>Story</b> — одна → <b class='be'>is</b>."}},
+ {v1:"see",v2:"saw",v3:"seen",ru:"видеть",wrong:["saw","seed","sawn"],
+  s:{a:"Two pirates",b:"on the island yesterday.",ans:"were seen",ru:"Двух пиратов видели на острове вчера.",why:"<b>Yesterday</b> → прошлое. <b>Two pirates</b> — много → <b class='be'>were</b>."}},
+ {v1:"know",v2:"knew",v3:"known",ru:"знать",wrong:["knew","knowed","knewn"],
+  s:{a:"This song",b:"all over the world.",ans:"is known",ru:"Эту песню знают во всём мире.",why:"Это факт, так всегда → Present. <b>Song</b> — одна → <b class='be'>is</b>."}},
+ {v1:"write",v2:"wrote",v3:"written",ru:"писать",wrong:["wrote","writed","writen"],
+  s:{a:"These letters",b:"100 years ago.",ans:"were written",ru:"Эти письма были написаны 100 лет назад.",why:"<b>100 years ago</b> → прошлое. <b>Letters</b> — много → <b class='be'>were</b>."}},
+ {v1:"keep",v2:"kept",v3:"kept",ru:"хранить, держать",wrong:["keeped","kepten","keep"],
+  s:{a:"The milk",b:"in the fridge.",ans:"is kept",ru:"Молоко хранят в холодильнике.",why:"Так делают всегда → Present. <b>Milk</b> — одно → <b class='be'>is</b>."}},
+ {v1:"bring",v2:"brought",v3:"brought",ru:"приносить",wrong:["brang","bringed","brung"],
+  s:{a:"The pizzas",b:"ten minutes ago.",ans:"were brought",ru:"Пиццы принесли десять минут назад.",why:"<b>Ten minutes ago</b> → прошлое. <b>Pizzas</b> — много → <b class='be'>were</b>."}},
+ {v1:"send",v2:"sent",v3:"sent",ru:"отправлять",wrong:["sended","sand","senten"],
+  s:{a:"Millions of emails",b:"every day.",ans:"are sent",ru:"Миллионы писем отправляют каждый день.",why:"<b>Every day</b> → обычно → Present. <b>Emails</b> — много → <b class='be'>are</b>."}},
+ {v1:"build",v2:"built",v3:"built",ru:"строить",wrong:["builded","builten","build"],
+  s:{a:"This castle",b:"in 1450.",ans:"was built",ru:"Этот замок был построен в 1450 году.",why:"<b>In 1450</b> → прошлое. <b>Castle</b> — один → <b class='be'>was</b>."}},
+ {v1:"buy",v2:"bought",v3:"bought",ru:"покупать",wrong:["buyed","boughten","buied"],
+  s:{a:"The tickets",b:"last week.",ans:"were bought",ru:"Билеты были куплены на прошлой неделе.",why:"<b>Last week</b> → прошлое. <b>Tickets</b> — много → <b class='be'>were</b>."}},
+ {v1:"read",v2:"read",v3:"read",ru:"читать",wrong:["readed","red","readen"],say:"read. red. red.",pron:"пишется одинаково, читается: [ri:d] – [red] – [red]",
+  s:{a:"This book",b:"by millions of children every year.",ans:"is read",ru:"Эту книгу читают миллионы детей каждый год.",why:"<b>Every year</b> → обычно → Present. <b>Book</b> — одна → <b class='be'>is</b>."}},
+ {v1:"speak",v2:"spoke",v3:"spoken",ru:"говорить (на языке)",wrong:["spoke","speaked","spoked"],
+  s:{a:"Spanish",b:"in Mexico.",ans:"is spoken",ru:"В Мексике говорят по-испански.",why:"Это факт, так всегда → Present. <b>Spanish</b> — один язык → <b class='be'>is</b>."}},
+ {v1:"eat",v2:"ate",v3:"eaten",ru:"есть, кушать",wrong:["ate","eated","aten"],
+  s:{a:"All the cakes",b:"at the party yesterday.",ans:"were eaten",ru:"Все пирожные были съедены вчера на празднике.",why:"<b>Yesterday</b> → прошлое. <b>Cakes</b> — много → <b class='be'>were</b>."}},
+ {v1:"break",v2:"broke",v3:"broken",ru:"ломать, разбивать",wrong:["broke","breaked","broked"],
+  s:{a:"The window",b:"last night.",ans:"was broken",ru:"Окно было разбито прошлой ночью.",why:"<b>Last night</b> → прошлое. <b>Window</b> — одно → <b class='be'>was</b>."}},
+ {v1:"sell",v2:"sold",v3:"sold",ru:"продавать",wrong:["selled","solden","sell"],
+  s:{a:"Fresh bread",b:"in this shop.",ans:"is sold",ru:"В этом магазине продают свежий хлеб.",why:"Так бывает всегда → Present. <b>Bread</b> — одно → <b class='be'>is</b>."}},
+ {v1:"teach",v2:"taught",v3:"taught",ru:"учить, преподавать",wrong:["teached","taughten","tought"],
+  s:{a:"English",b:"in our school.",ans:"is taught",ru:"В нашей школе преподают английский.",why:"Так бывает всегда → Present. <b>English</b> — один предмет → <b class='be'>is</b>."}}
+];
+
+const RULE_Q=[
+ {a:"The floor",b:"cleaned every day.",ans:"is",why:"<b>Every day</b> → обычно → Present. <b>Floor</b> — один → <b>is</b>.",ru:"Пол моют каждый день."},
+ {a:"The rooms",b:"cleaned yesterday.",ans:"were",why:"<b>Yesterday</b> → прошлое. <b>Rooms</b> — много → <b>were</b>.",ru:"Комнаты были убраны вчера."},
+ {a:"My bike",b:"repaired last week.",ans:"was",why:"<b>Last week</b> → прошлое. <b>Bike</b> — один → <b>was</b>.",ru:"Мой велосипед починили на прошлой неделе."},
+ {a:"Oranges",b:"grown in Spain.",ans:"are",why:"Это факт, так всегда → Present. <b>Oranges</b> — много → <b>are</b>.",ru:"Апельсины выращивают в Испании."},
+ {a:"The door",b:"painted in 2020.",ans:"was",why:"<b>In 2020</b> → прошлое. <b>Door</b> — одна → <b>was</b>.",ru:"Дверь была покрашена в 2020 году."},
+ {a:"Football",b:"played all over the world.",ans:"is",why:"Это факт, так всегда → Present. <b>Football</b> — один → <b>is</b>.",ru:"В футбол играют во всём мире."},
+ {a:"These houses",b:"built 200 years ago.",ans:"were",why:"<b>200 years ago</b> → прошлое. <b>Houses</b> — много → <b>were</b>.",ru:"Эти дома были построены 200 лет назад."},
+ {a:"Dinner",b:"cooked at 7 o'clock every evening.",ans:"is",why:"<b>Every evening</b> → обычно → Present. <b>Dinner</b> — один → <b>is</b>.",ru:"Ужин готовят в 7 часов каждый вечер."},
+ {a:"The cars",b:"washed every Saturday.",ans:"are",why:"<b>Every Saturday</b> → обычно → Present. <b>Cars</b> — много → <b>are</b>.",ru:"Машины моют каждую субботу."},
+ {a:"The film",b:"watched by millions of people last year.",ans:"was",why:"<b>Last year</b> → прошлое. <b>Film</b> — один → <b>was</b>.",ru:"Фильм посмотрели миллионы людей в прошлом году."}
+];
+
+const MIX_Q=[
+ {a:"The treasure",b:"in 1985.",ans:"was found",opts:["found","is found","were found"],why:"Сокровище само ничего не находит — его нашли → Passive. <b>In 1985</b> → прошлое, одно → <b>was found</b>.",ru:"Сокровище было найдено в 1985 году."},
+ {a:"My mum",b:"a cake yesterday.",ans:"made",opts:["was made","is made","were made"],why:"Мама <b>сама</b> делает торт → это Active, пассив не нужен. <b>Yesterday</b> → Past Simple: <b>made</b>.",ru:"Моя мама вчера испекла торт."},
+ {a:"These cars",b:"in Japan.",ans:"are made",opts:["is made","make","was made"],why:"Машины сами себя не делают → Passive. Так всегда → Present, много → <b>are made</b>.",ru:"Эти машины делают в Японии."},
+ {a:"The letters",b:"last Monday.",ans:"were sent",opts:["was sent","are sent","sent"],why:"Письма сами не отправляются → Passive. <b>Last Monday</b> → прошлое, много → <b>were sent</b>.",ru:"Письма были отправлены в прошлый понедельник."},
+ {a:"Tom",b:"the window yesterday.",ans:"broke",opts:["was broken","is broken","were broken"],why:"Том <b>сам</b> разбил окно → Active. <b>Yesterday</b> → Past Simple: <b>broke</b> (вторая форма!).",ru:"Том вчера разбил окно."},
+ {a:"The window",b:"yesterday.",ans:"was broken",opts:["broke","is broken","were broken"],why:"Окно само ничего не делает — его разбили → Passive. <b>Yesterday</b>, одно → <b>was broken</b>.",ru:"Окно было разбито вчера."},
+ {a:"English",b:"in many countries.",ans:"is spoken",opts:["are spoken","speaks","was spoke"],why:"На языке говорят люди → Passive. Это факт → Present, один язык → <b>is spoken</b>.",ru:"На английском говорят во многих странах."},
+ {a:"The tickets",b:"last week.",ans:"were bought",opts:["was bought","bought","are buy"],why:"Билеты сами не покупают → Passive. <b>Last week</b>, много → <b>were bought</b>.",ru:"Билеты были куплены на прошлой неделе."},
+ {a:"Fresh bread",b:"in this shop every day.",ans:"is sold",opts:["are sold","sells","was sold"],why:"Хлеб сам не продаёт → Passive. <b>Every day</b> → Present, одно → <b>is sold</b>.",ru:"Свежий хлеб продают в этом магазине каждый день."},
+ {a:"This photo",b:"by my dad in 2019.",ans:"was taken",opts:["took","is taken","were taken"],why:"Фото сделано папой (<b>by my dad</b>) → Passive. <b>In 2019</b>, одно → <b>was taken</b>.",ru:"Это фото было сделано моим папой в 2019 году."}
+];
+
+/* ---------- HELPERS ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/[.!?,]/g,'').replace(/\s+/g,' ').trim();
+function say(t){try{if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+if('speechSynthesis' in window){try{speechSynthesis.getVoices()}catch(e){}}
+const sndBtn=t=>`<button class="snd" data-say="${t.replace(/"/g,'&quot;')}" aria-label="Послушать">🔊</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say)}});
+
+/* ---------- QUIZ ENGINE ---------- */
+function quiz(root,title,items,onExit){
+  let i=0,score=0,miss=[];
+  const total=items.length;
+  function show(){
+    const it=items[i];
+    root.innerHTML=`<div class="bar"><i style="width:${i/total*100}%"></i></div>
+      <div class="cnt"><span>${title}</span><span>${i+1} / ${total}</span></div>
+      <div class="box"><div class="task">${it.task}</div><div class="q">${it.q}</div>
+      ${it.hint?`<div class="hint">${it.hint}</div>`:''}<div id="ans"></div><div id="fb"></div></div>`;
+    const ans=$('#ans',root);
+    if(it.kind==='mc'){
+      ans.className='opts';
+      shuffle(it.opts).forEach(o=>{const b=el(`<button type="button">${o}</button>`);b.onclick=()=>{
+        const ok=o===it.ans;
+        [...ans.children].forEach(x=>{x.disabled=true;if(x.textContent===it.ans)x.classList.add('right')});
+        if(!ok)b.classList.add('wrong');
+        done(ok,it)};ans.appendChild(b)});
+    }else{
+      ans.innerHTML=`<div class="fields">${it.fields.map((f,k)=>`<label>${f.label}<input data-k="${k}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${f.ph||''}"></label>`).join('')}</div>
+        <button class="go" type="button" id="chk">Проверить</button>`;
+      const ins=[...ans.querySelectorAll('input')];
+      const check=()=>{
+        if(ins.some(x=>!x.value.trim())){ins.find(x=>!x.value.trim()).focus();return}
+        let ok=true;
+        ins.forEach((x,k)=>{const good=it.fields[k].ans.includes(norm(x.value));x.classList.add(good?'right':'wrong');x.readOnly=true;if(!good)ok=false});
+        $('#chk',root).remove();done(ok,it)};
+      $('#chk',root).onclick=check;
+      ins.forEach((x,k)=>x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(ins[k+1]&&!ins[k+1].value)ins[k+1].focus();else check()}}));
+      ins[0].focus({preventScroll:true});
+    }
+  }
+  function done(ok,it){
+    if(ok)score++;else miss.push(it);
+    const fb=$('#fb',root);
+    fb.innerHTML=`<div class="fb ${ok?'ok':'no'}"><div><div class="t">${ok?'Верно! 👍':'Не совсем.'}</div>
+      ${ok?'':`<div class="corr">Правильно: ${it.correct}</div>`}<div>${it.why}</div>${it.ru?`<div class="ru" style="margin-top:4px">${it.ru}</div>`:''}</div>${sndBtn(it.say)}</div>
+      <button class="go" type="button" id="nx">${i+1<total?'Дальше →':'Результат'}</button>`;
+    say(it.say);
+    const nx=$('#nx',root);nx.onclick=()=>{i++;i<total?show():finish()};nx.focus({preventScroll:true});
+    fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
+  function finish(){
+    const p=score/total;
+    const msg=p===1?'Отлично! Всё верно, без единой ошибки.':p>=.8?'Очень хорошо! Осталось чуть-чуть.':p>=.5?'Неплохо. Повтори ошибки — и получится лучше.':'Ничего страшного. Посмотри правило ещё раз и попробуй снова.';
+    root.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="box res"><div class="big">${score} / ${total}</div><div class="msg">${msg}</div>
+      ${miss.length?`<button class="go" id="rm" type="button">Повторить ошибки (${miss.length})</button>`:''}
+      <button class="go alt" id="ag" type="button">Пройти ещё раз</button>
+      <button class="go alt" id="bk" type="button">← К списку заданий</button></div>`;
+    if(miss.length)$('#rm',root).onclick=()=>quiz(root,title+' · ошибки',shuffle(miss),onExit);
+    $('#ag',root).onclick=()=>quiz(root,title.replace(' · ошибки',''),shuffle(items),onExit);
+    $('#bk',root).onclick=onExit;
+  }
+  show();
+}
+const gapQ=(a,b,v)=>`${a} <span class="gap">&nbsp;</span> ${v?`<span class="vb">(${v})</span> `:''}${b}`;
+
+/* ---------- SECTIONS ---------- */
+const TABS=[['rule','1. Правило','прочитай'],['train','2. Тренировка','is / are / was / were'],['verbs','3. Глаголы','20 штук, 3 формы'],['pass','4. Пассив','с этими глаголами']];
+let cur='rule';
+function go(t){cur=t;speechSynthesis&&speechSynthesis.cancel&&speechSynthesis.cancel();
+  $('#nav').innerHTML=TABS.map(([id,n,s])=>`<button type="button" data-t="${id}" class="${id===t?'on':''}">${n}<small>${s}</small></button>`).join('');
+  ({rule:secRule,train:secTrain,verbs:secVerbs,pass:secPass})[t]();window.scrollTo(0,0)}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+
+function exRow(en,ru,plain){return `<div class="ex"><div><div class="en">${en}</div><div class="ru">${ru}</div></div>${sndBtn(plain)}</div>`}
+function secRule(){
+  $('#app').innerHTML=`
+  <div class="box"><div class="lbl">В чём идея</div><div class="two">
+    <div class="c"><div class="n">ACTIVE — важно, КТО делает</div><div class="en">Tom washes the car.</div><div class="ru">Том моет машину.</div></div>
+    <div class="c p"><div class="n">PASSIVE — важно, ЧТО с предметом</div><div class="en">The car <span class="be">is</span> <span class="v3">washed</span>.</div><div class="ru">Машину моют. <i>(кто — неважно)</i></div></div>
+  </div><div class="note">Предмет сам ничего не делает — действие делают <b>над ним</b>.</div></div>
+  <div class="formula"><div class="f"><span class="be">be</span> + <span class="v3">V3</span></div><div class="t">глагол <span class="be">be</span> показывает время · <span class="v3">V3</span> — третья форма глагола, она не меняется</div></div>
+  <div class="two" style="margin-bottom:14px">
+   <div class="col"><div class="h"><div class="a">PRESENT SIMPLE PASSIVE</div><div class="b">обычно, всегда: «делают», «делается»</div></div><div class="in">
+     <div class="fx"><span class="be">am / is / are</span> + <span class="v3">V3</span></div><div class="who"><span class="be">is</span> — один предмет · <span class="be">are</span> — много</div>
+     ${exRow('The room <span class="be">is</span> <span class="v3">cleaned</span> every day.','Комнату <b class="hl">убирают</b> каждый день.','The room is cleaned every day.')}
+     ${exRow('These cars <span class="be">are</span> <span class="v3">made</span> in Japan.','Эти машины <b class="hl">делают</b> в Японии.','These cars are made in Japan.')}
+     ${exRow('English <span class="be">is</span> <span class="v3">spoken</span> here.','Здесь <b class="hl">говорят</b> по-английски.','English is spoken here.')}
+   </div></div>
+   <div class="col"><div class="h"><div class="a">PAST SIMPLE PASSIVE</div><div class="b">в прошлом: «было сделано», «были сделаны»</div></div><div class="in">
+     <div class="fx"><span class="be">was / were</span> + <span class="v3">V3</span></div><div class="who"><span class="be">was</span> — один: был(а/о) · <span class="be">were</span> — много: были</div>
+     ${exRow('The room <span class="be">was</span> <span class="v3">cleaned</span> yesterday.','Комната <b class="hl">была убрана</b> вчера.','The room was cleaned yesterday.')}
+     ${exRow('These cars <span class="be">were</span> <span class="v3">made</span> in 1990.','Эти машины <b class="hl">были сделаны</b> в 1990 году.','These cars were made in nineteen ninety.')}
+     ${exRow('The house <span class="be">was</span> <span class="v3">built</span> in 1950.','Дом <b class="hl">был построен</b> в 1950 году.','The house was built in nineteen fifty.')}
+   </div></div>
+  </div>
+  <div class="two">
+   <div class="box small"><div class="lbl">Где взять V3</div>
+     <p><b>Правильные глаголы:</b> + <span class="v3">ed</span><br>clean → <span class="v3">cleaned</span>, paint → <span class="v3">painted</span></p>
+     <p><b>Неправильные:</b> 3-я колонка таблицы<br>make – made – <span class="v3">made</span><br>write – wrote – <span class="v3">written</span></p></div>
+   <div class="box small"><div class="lbl">Отрицание · вопрос · «кем?»</div>
+     <p><b>It <span class="be">wasn't</span> <span class="v3">made</span> in China.</b><br><span class="ru">Это не было сделано в Китае.</span></p>
+     <p><b><span class="be">Was</span> it <span class="v3">made</span> in China?</b><br><span class="ru">Это было сделано в Китае?</span></p>
+     <p><b>It <span class="be">was</span> <span class="v3">painted</span> <u>by</u> my sister.</b><br><span class="ru">Это нарисовала моя сестра. (<b>by</b> = кем)</span></p></div>
+  </div>
+  <button class="go" type="button" id="st">Понятно, тренируемся →</button>`;
+  $('#st').onclick=()=>go('train');
+}
+
+function secTrain(){
+  const items=shuffle(RULE_Q).map(x=>({kind:'mc',task:'Выбери правильное слово',q:gapQ(x.a,x.b),opts:['is','are','was','were'],ans:x.ans,
+    correct:`${x.a} <span class="be">${x.ans}</span> ${x.b}`,why:x.why,ru:x.ru,say:`${x.a} ${x.ans} ${x.b}`}));
+  $('#app').innerHTML=`<p class="intro">Смотри на две вещи: <b>когда</b> это происходит (обычно или в прошлом) и <b>сколько</b> предметов (один или много).</p><div id="qz"></div>`;
+  quiz($('#qz'),'Тренировка правила',items,()=>go('train'));
+}
+
+function secVerbs(mode){
+  mode=mode||'cards';
+  $('#app').innerHTML=`<div class="sub">
+    <button type="button" data-m="cards" class="${mode==='cards'?'on':''}">① Карточки</button>
+    <button type="button" data-m="pick" class="${mode==='pick'?'on':''}">② Выбери V3</button>
+    <button type="button" data-m="type" class="${mode==='type'?'on':''}">③ Напиши формы</button>
+    <button type="button" data-m="list" class="${mode==='list'?'on':''}">Таблица</button></div><div id="vz"></div>`;
+  $('.sub').onclick=e=>{const b=e.target.closest('button');if(b)secVerbs(b.dataset.m)};
+  const z=$('#vz');
+  if(mode==='cards')cards(z);
+  if(mode==='list')z.innerHTML=`<div class="box"><table class="vt"><tr><th>V1</th><th>V2</th><th>V3</th><th>Перевод</th><th></th></tr>${VERBS.map(v=>`<tr><td><b>${v.v1}</b></td><td>${v.v2}</td><td>${v.v3}</td><td>${v.ru}</td><td>${sndBtn(v.say||`${v.v1}. ${v.v2}. ${v.v3}.`)}</td></tr>`).join('')}</table></div>`;
+  if(mode==='pick')quiz(z,'Выбери V3',shuffle(VERBS).map(v=>({kind:'mc',task:'Выбери третью форму (V3)',q:`${v.v1} – ${v.v2===v.v3||v.v1==='read'?'…':v.v2} – <span class="gap">&nbsp;</span>`,hint:v.ru,
+    opts:[v.v3,...v.wrong.filter(w=>w!==v.v3)].slice(0,4),ans:v.v3,correct:`${v.v1} – ${v.v2} – <span class="v3">${v.v3}</span>`,
+    why:`Три формы: <b>${v.v1} – ${v.v2} – <span class="v3">${v.v3}</span></b>${v.pron?'. '+v.pron[0].toUpperCase()+v.pron.slice(1):''}. В пассиве нужна именно третья.`,say:v.say||`${v.v1}. ${v.v2}. ${v.v3}.`})),()=>secVerbs('pick'));
+  if(mode==='type')quiz(z,'Напиши формы',shuffle(VERBS).map(v=>({kind:'type',task:'Напиши вторую и третью форму',q:v.v1,hint:v.ru,
+    fields:[{label:'V2 (прошедшее)',ans:[v.v2]},{label:'V3 (третья форма)',ans:[v.v3]}],correct:`${v.v1} – ${v.v2} – <span class="v3">${v.v3}</span>`,
+    why:`Три формы: <b>${v.v1} – ${v.v2} – <span class="v3">${v.v3}</span></b>${v.pron?'. '+v.pron[0].toUpperCase()+v.pron.slice(1):''}.`,say:v.say||`${v.v1}. ${v.v2}. ${v.v3}.`})),()=>secVerbs('type'));
+}
+
+function cards(z){
+  let i=0;
+  function draw(){
+    const v=VERBS[i],all=v.say||`${v.v1}. ${v.v2}. ${v.v3}.`;
+    z.innerHTML=`<p class="intro">Нажми на карточку — она перевернётся и покажет три формы. Слушай и повторяй вслух.</p>
+    <div class="cardwrap"><div class="card" id="cd">
+      <div class="face"><div class="w">${v.v1}</div><div class="cbtns">${sndBtn(v.v1)}</div><div class="tap">нажми, чтобы перевернуть</div></div>
+      <div class="face back"><div class="forms f3"><small>V1</small><small>V2</small><small>V3</small><span>${v.v1}</span><span>${v.v2}</span><span class="v3">${v.v3}</span></div>
+        ${v.pron?`<div class="pron">${v.pron}</div>`:''}
+        <div class="cbtns">${sndBtn(all)}<button class="rub" type="button" id="rb" aria-label="Перевод">RU</button></div><div class="rutxt" id="rt"></div></div>
+    </div></div>
+    <div class="cnav"><button type="button" id="pv">← Назад</button><span>${i+1} / ${VERBS.length}</span><button type="button" id="nx">Вперёд →</button></div>
+    ${i===VERBS.length-1?`<button class="go" type="button" id="tq" style="max-width:520px;margin:12px auto 0">Все карточки пройдены — к заданиям →</button>`:''}`;
+    const cd=$('#cd');
+    cd.onclick=()=>{cd.classList.toggle('fl');if(cd.classList.contains('fl'))say(all)};
+    $('#rb').onclick=e=>{e.stopPropagation();const on=e.currentTarget.classList.toggle('on');$('#rt').textContent=on?v.ru:''};
+    $('#pv').onclick=()=>{i=(i-1+VERBS.length)%VERBS.length;draw()};
+    $('#nx').onclick=()=>{i=(i+1)%VERBS.length;draw()};
+    if($('#tq'))$('#tq').onclick=()=>secVerbs('pick');
+  }
+  draw();
+}
+
+function secPass(mode){
+  mode=mode||'menu';
+  const z=$('#app');
+  if(mode==='menu'){
+    z.innerHTML=`<p class="intro">Теперь те же 20 глаголов — в пассивном залоге. Сначала попроще, потом сам.</p>
+      <div class="box"><div class="lbl">Задание А · 10 предложений</div><div class="en">Active или Passive?</div><div class="note">Выбери правильный вариант. Осторожно: иногда кто-то делает действие сам!</div><button class="go" type="button" id="a">Начать</button></div>
+      <div class="box"><div class="lbl">Задание Б · 20 предложений</div><div class="en">Напиши сам: be + V3</div><div class="note">Поставь глагол в скобках в пассив: is / are / was / were + третья форма.</div><button class="go" type="button" id="b">Начать</button></div>`;
+    $('#a').onclick=()=>secPass('a');$('#b').onclick=()=>secPass('b');return}
+  z.innerHTML='<div id="qz"></div>';
+  if(mode==='a')quiz($('#qz'),'Active или Passive?',shuffle(MIX_Q).map(x=>({kind:'mc',task:'Выбери правильный вариант',q:gapQ(x.a,x.b),opts:[x.ans,...x.opts],ans:x.ans,
+    correct:`${x.a} <b>${x.ans}</b> ${x.b}`,why:x.why,ru:x.ru,say:`${x.a} ${x.ans} ${x.b}`.replace('1985','nineteen eighty-five').replace('2019','twenty nineteen')})),()=>secPass('menu'));
+  if(mode==='b')quiz($('#qz'),'Пассив: напиши сам',shuffle(VERBS).map(v=>{const [be,v3]=v.s.ans.split(' ');return {kind:'type',task:'Поставь глагол в пассив',q:gapQ(v.s.a,v.s.b,v.v1),hint:v.s.ru,
+    fields:[{label:'be + V3 (два слова)',ans:[v.s.ans],ph:'например: was made'}],correct:`${v.s.a} <span class="be">${be}</span> <span class="v3">${v3}</span> ${v.s.b}`,
+    why:`${v.s.why} ${v.v1} → V3 <b class="v3">${v.v3}</b>.`,say:`${v.s.a} ${v.s.ans} ${v.s.b}`.replace('1985','nineteen eighty-five').replace('1450','fourteen fifty').replace('100 ','a hundred ')}}),()=>secPass('menu'));
+}
+go('rule');
+</script>
+</body>
+</html>
