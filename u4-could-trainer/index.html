@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Could — «мы могли бы…» и «может быть»</title>
+<style>
+  :root{
+    --ink:#1f2328; --muted:#5b6470; --line:#e3e6ea; --bg:#ffffff; --soft:#f6f7f9;
+    --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e8f6ee; --bad:#c23a3a; --badbg:#fdecec; --warn:#fff6db;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  .wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:26px;margin:6px 0 4px}
+  .sub{color:var(--muted);margin:0 0 16px}
+  nav{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);padding:10px 0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  nav a{text-decoration:none;color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}
+  nav a:hover{background:var(--soft)}
+  .score{margin-left:auto;font-weight:600;font-size:15px;color:var(--muted)}
+  section{margin-top:28px}
+  h2{font-size:21px;margin:0 0 10px;padding-top:6px}
+  h3{font-size:18px;margin:20px 0 8px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:#fff}
+  .main{background:#f2f7ff;border-color:#cfe0fb}
+  .formula{font-size:19px;font-weight:600;background:#fff;border:1px dashed #b9c3cf;border-radius:10px;padding:10px 14px;margin:8px 0;display:inline-block}
+  .en{font-weight:600}
+  .ru{color:var(--muted)}
+  .ex{margin:6px 0;padding-left:12px;border-left:3px solid var(--line)}
+  .dialog{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+  .dialog p{margin:4px 0}
+  .who{display:inline-block;min-width:22px;font-weight:700;color:var(--accent)}
+  .trap{background:var(--warn);border-color:#f0dc9b}
+  .no{color:var(--bad);text-decoration:line-through}
+  table{border-collapse:collapse;width:100%;margin:8px 0}
+  td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft)}
+  .task{color:var(--muted);margin:0 0 10px}
+  .q{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .q .num{color:var(--muted);font-weight:600;margin-right:6px}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .opts.col{flex-direction:column}
+  button.opt{font:inherit;text-align:left;border:1px solid #cfd5dc;background:#fff;border-radius:10px;padding:7px 14px;cursor:pointer}
+  button.opt:hover:not(:disabled){border-color:var(--accent);background:#f3f7ff}
+  button.opt.right{border-color:var(--ok);background:var(--okbg)}
+  button.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+  button.opt:disabled{cursor:default;color:var(--ink)}
+  .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  input[type=text]{font:inherit;flex:1;min-width:220px;border:1px solid #cfd5dc;border-radius:10px;padding:7px 12px}
+  input.right{border-color:var(--ok);background:var(--okbg)}
+  input.wrong{border-color:var(--bad);background:var(--badbg)}
+  button.check{font:inherit;border:0;background:var(--accent);color:#fff;border-radius:10px;padding:7px 16px;cursor:pointer}
+  button.check:disabled{opacity:.5;cursor:default}
+  .fb{display:none;margin-top:10px;border-radius:10px;padding:9px 12px;font-size:16px}
+  .fb.ok{display:block;background:var(--okbg);border-left:4px solid var(--ok)}
+  .fb.bad{display:block;background:var(--badbg);border-left:4px solid var(--bad)}
+  .fb b{display:block;margin-bottom:2px}
+  .gap{display:inline-block;min-width:70px;border-bottom:2px solid #9aa4b0;text-align:center;margin:0 3px}
+  .hintw{color:var(--muted)}
+  .reset{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 16px;cursor:pointer;margin-top:24px}
+  .final{margin-top:28px;padding:16px;border-radius:12px;background:var(--soft);text-align:center;font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Could — «мы могли бы…» и «может быть»</h1>
+  <p class="sub">Предлагаем идею (What shall we do? — We could…) и делаем предположение · правило, примеры и 5 упражнений</p>
+
+  <nav>
+    <a href="#rule">Правило</a>
+    <a href="#ex1">Упр. 1</a>
+    <a href="#ex2">Упр. 2</a>
+    <a href="#ex3">Упр. 3</a>
+    <a href="#ex4">Упр. 4</a>
+    <a href="#ex5">Упр. 5</a>
+    <span class="score" id="score">0 / 0</span>
+  </nav>
+
+  <!-- ========== ПРАВИЛО ========== -->
+  <section id="rule">
+    <h2>Правило</h2>
+
+    <!-- 1. ПРЕДЛОЖЕНИЕ ИДЕИ — ГЛАВНОЕ -->
+    <div class="card main">
+      <h3 style="margin-top:0">1. Could — предлагаем идею: «мы могли бы…», «можно…»</h3>
+      <p>Когда друзья решают, чем заняться, один спрашивает <span class="en">What shall we do?</span> <span class="ru">(Чем займёмся? Что будем делать?)</span>,
+      а другой предлагает идею со словом <b>could</b>:</p>
+
+      <div class="dialog">
+        <p><span class="who">A:</span> <span class="en">What shall we do this evening?</span> <span class="ru">— Чем займёмся вечером?</span></p>
+        <p><span class="who">B:</span> <span class="en">We could go and watch a film.</span> <span class="ru">— Можно сходить посмотреть фильм.</span></p>
+        <p><span class="who">A:</span> <span class="en">Good idea!</span> <span class="ru">— Отличная идея!</span></p>
+      </div>
+
+      <div class="formula">We / You could + глагол (без to)</div>
+
+      <div class="ex"><span class="en">We could go to the park.</span> <span class="ru">— Мы могли бы пойти в парк.</span></div>
+      <div class="ex"><span class="en">We could play a board game.</span> <span class="ru">— Можно поиграть в настольную игру.</span></div>
+      <div class="ex"><span class="en">We could order a pizza.</span> <span class="ru">— Можем заказать пиццу.</span></div>
+      <div class="ex"><span class="en">You could ask your teacher.</span> <span class="ru">— Ты мог бы спросить учителя. (идея-совет для другого человека)</span></div>
+
+      <p><b>Как ещё спрашивают:</b> <span class="en">Where shall we go?</span> <span class="ru">— Куда пойдём?</span> · <span class="en">What shall we eat?</span> <span class="ru">— Что будем есть?</span></p>
+      <p><b>go and + глагол</b> = «сходить и сделать»: <span class="en">go and watch a film</span> <span class="ru">— сходить посмотреть фильм</span>, <span class="en">go and play football</span> <span class="ru">— пойти поиграть в футбол</span>.</p>
+      <p>Could здесь звучит <b>мягко</b>: это просто идея, а не приказ. Собеседник может согласиться или нет.</p>
+      <ul>
+        <li>Без <b>to</b>: <span class="en">We could go</span>, а не <span class="no">We could to go</span></li>
+        <li>Без <b>-s</b>, <b>-ing</b>, <b>-ed</b>: <span class="en">You could ask</span>, а не <span class="no">You could asks</span>, <span class="no">could asking</span>, <span class="no">could asked</span></li>
+      </ul>
+    </div>
+
+    <!-- 2. ПРЕДПОЛОЖЕНИЕ — КОРОТКО -->
+    <div class="card">
+      <h3 style="margin-top:0">2. Could — предположение: «может быть», «возможно»</h3>
+      <p>Ещё could значит, что что-то <b>возможно, но мы не уверены</b> — сейчас или в будущем.</p>
+      <div class="ex"><span class="en">It could rain tomorrow.</span> <span class="ru">— Завтра может пойти дождь.</span></div>
+      <div class="ex"><span class="en">Take a jacket — it could be cold.</span> <span class="ru">— Возьми куртку — может быть холодно.</span></div>
+      <div class="ex"><span class="en">Where's Tom? — He could be at home.</span> <span class="ru">— Где Том? — Может, он дома.</span></div>
+      <p class="ru" style="margin-bottom:0">Для такой догадки берём could, а не can: <span class="en">He could be at home</span>, а не <span class="no">He can be at home</span>.</p>
+    </div>
+
+    <!-- 3. КАК ОТЛИЧИТЬ -->
+    <div class="card trap">
+      <h3 style="margin-top:0">⚠️ Как отличить идею от предположения?</h3>
+      <table>
+        <tr><th>Идея (предложение)</th><th>Предположение</th></tr>
+        <tr>
+          <td>Отвечаем на <span class="en">What shall we do?</span><br>По-русски: <b>«можно…», «давай…», «мы могли бы…»</b><br>
+            <span class="en">We could go and watch a film.</span></td>
+          <td>Не знаем точно, гадаем.<br>По-русски: <b>«может быть», «возможно»</b><br>
+            <span class="en">It could rain tomorrow.</span></td>
+        </tr>
+      </table>
+      <p style="margin-bottom:0">Проверка: если по-русски можно сказать <b>«давай…»</b> — это идея. Если подходит <b>«может быть…»</b> — это предположение.</p>
+    </div>
+  </section>
+
+  <!-- ========== УПРАЖНЕНИЯ ========== -->
+  <section id="ex1">
+    <h2>Упражнение 1. Что предложить?</h2>
+    <p class="task">Выбери лучший ответ: он должен подходить по смыслу и быть правильным по грамматике.</p>
+    <div id="ex1-list"></div>
+  </section>
+
+  <section id="ex2">
+    <h2>Упражнение 2. Идея или предположение?</h2>
+    <p class="task">Подумай: по-русски тут «давай / можно…» или «может быть…»?</p>
+    <div id="ex2-list"></div>
+  </section>
+
+  <section id="ex3">
+    <h2>Упражнение 3. Впиши could + глагол</h2>
+    <p class="task">Поставь глагол из скобок вместе с could.</p>
+    <div id="ex3-list"></div>
+  </section>
+
+  <section id="ex4">
+    <h2>Упражнение 4. Выбери правильное предложение</h2>
+    <p class="task">Только один вариант правильный.</p>
+    <div id="ex4-list"></div>
+  </section>
+
+  <section id="ex5">
+    <h2>Упражнение 5. Предложи идею</h2>
+    <p class="task">Ответь на вопрос целым предложением. Начни с <b>We could…</b> и используй подсказку в скобках.</p>
+    <div id="ex5-list"></div>
+  </section>
+
+  <div class="final" id="final">Ответь на все вопросы — здесь появится итог.</div>
+  <div style="text-align:center"><button class="reset" id="reset">Начать заново</button></div>
+</div>
+
+<script>
+/* ---------- ДАННЫЕ ---------- */
+const EX1 = [
+  {t:'"It\'s raining. What shall we do?"', opts:['We could play a board game.','We could go to the beach.','We could to play a board game.'], a:0,
+   c:'We could play a board game — хорошая идея для дождя. Пляж в дождь — странная идея, а «could to play» — ошибка: после could не ставим to.'},
+  {t:'"I\'m hungry. What shall we do?"', opts:['We could go to bed.','We could make some sandwiches.','We could makes some sandwiches.'], a:1,
+   c:'We could make some sandwiches — если голодны, логично сделать бутерброды. «Could makes» — ошибка: после could глагол без -s.'},
+  {t:'"It\'s Saturday and it\'s sunny! Where shall we go?"', opts:['We could going to the park.','We could go to the park.','We could went to the park.'], a:1,
+   c:'We could go to the park. После could — глагол в начальной форме: go, а не going и не went.'},
+  {t:'"It\'s Mia\'s birthday tomorrow. What shall we do?"', opts:['We could make her a card.','We could forget about it.','We could to make her a card.'], a:0,
+   c:'We could make her a card — можно сделать ей открытку. «Забыть про день рождения» — плохая идея, а «could to make» — ошибка с to.'},
+  {t:'"I don\'t understand this exercise."', opts:['You could asks the teacher.','You could ask the teacher.','You can to ask the teacher.'], a:1,
+   c:'You could ask the teacher. Когда даём идею другому человеку, говорим You could… После could — ask, без -s и без to.'},
+  {t:'"We\'re bored. What shall we do?"', opts:['We could watching a film.','We could go and watch a film.','We could went to the cinema.'], a:1,
+   c:'We could go and watch a film — можно сходить посмотреть фильм. Go and + глагол = «сходить и сделать». После could нельзя -ing и прошедшее время.'}
+];
+
+const ID='Идея (давай / можно…)', GU='Предположение (может быть…)';
+const EX2 = [
+  {t:'— What shall we do tonight? — We could go bowling.', a:ID, opts:[ID,GU],
+   c:'Это ответ на What shall we do? — человек предлагает идею: «можно сходить в боулинг».'},
+  {t:'Look at those dark clouds. It could rain tomorrow.', a:GU, opts:[ID,GU],
+   c:'Мы не знаем точно, будет ли дождь, просто гадаем: «завтра, может быть, пойдёт дождь». Это предположение.'},
+  {t:'— Where\'s Ben? — He could be in the library.', a:GU, opts:[ID,GU],
+   c:'Мы не знаем, где Бен, и гадаем: «может, он в библиотеке». Это предположение.'},
+  {t:'We could have a picnic on Sunday. Do you want to?', a:ID, opts:[ID,GU],
+   c:'Человек предлагает план и спрашивает, хочешь ли ты: «давай устроим пикник». Это идея.'},
+  {t:'Don\'t drink it yet — it could be too hot.', a:GU, opts:[ID,GU],
+   c:'«Может быть, слишком горячо» — мы не уверены, это предположение.'},
+  {t:'You could call Grandma. It\'s her birthday today!', a:ID, opts:[ID,GU],
+   c:'Это идея-совет: «ты мог бы позвонить бабушке». По-русски подходит «давай / можно».'},
+  {t:'The match could be cancelled because of the snow.', a:GU, opts:[ID,GU],
+   c:'«Матч, возможно, отменят» — мы не знаем точно. Это предположение.'}
+];
+
+const EX3 = [
+  {pre:'— What shall we do? — We', post:'and watch a film.', verb:'go', a:['could go'],
+   c:'We could go and watch a film. Это идея: could + go, без to.'},
+  {pre:'— Where shall we go on Sunday? — We', post:'the zoo.', verb:'visit', a:['could visit'],
+   c:'We could visit the zoo. Идея: could + visit.'},
+  {pre:'— I\'m bored. — You', post:'a comic.', verb:'read', a:['could read'],
+   c:'You could read a comic. Идея для другого человека: You could + read.'},
+  {pre:'— What shall we cook? — We', post:'pancakes!', verb:'make', a:['could make'],
+   c:'We could make pancakes! Идея: could + make, без -s.'},
+  {pre:'Take an umbrella — it', post:'later.', verb:'rain', a:['could rain'],
+   c:'It could rain later. Это предположение: «может пойти дождь». Could + rain, без -s.'},
+  {pre:'Don\'t call Sam now — he', post:'asleep.', verb:'be', a:['could be'],
+   c:'He could be asleep. Предположение: «может, он спит». После could — be, а не is.'}
+];
+
+const EX4 = [
+  {t:'«Можно сходить в кино.»', opts:['We could to go to the cinema.','We could go to the cinema.','We could goes to the cinema.'], a:1,
+   c:'Правильно: We could go to the cinema. После could нет to и нет -s.'},
+  {t:'«Мы могли бы поиграть в футбол.»', opts:['We could play football.','We could playing football.','We could played football.'], a:0,
+   c:'Правильно: We could play football. После could — глагол в начальной форме: play.'},
+  {t:'«Чем займёмся?»', opts:['What shall we do?','What shall we doing?','What we shall do?'], a:0,
+   c:'Правильно: What shall we do? Порядок слов в вопросе: What + shall + we + do.'},
+  {t:'«Ты мог бы спросить маму.»', opts:['You could asks Mum.','You could ask Mum.','You could to ask Mum.'], a:1,
+   c:'Правильно: You could ask Mum. Без -s и без to.'},
+  {t:'«Завтра может пойти снег.»', opts:['It could snows tomorrow.','It could snow tomorrow.','It could to snow tomorrow.'], a:1,
+   c:'Правильно: It could snow tomorrow. Это предположение. После could — snow, без -s и без to.'},
+  {t:'— Where\'s Kate? «Может, она дома.»', opts:['She can be at home.','She could is at home.','She could be at home.'], a:2,
+   c:'Правильно: She could be at home. Догадка про конкретного человека — could, а не can. И после could — be, а не is.'}
+];
+
+const EX5 = [
+  {t:'What shall we do tonight?', h:'watch a film',
+   a:['we could watch a film','we could watch a film tonight','we could go and watch a film','we could go and watch a film tonight']},
+  {t:'Where shall we go on Saturday?', h:'go to the park',
+   a:['we could go to the park','we could go to the park on saturday']},
+  {t:'What shall we eat?', h:'order a pizza',
+   a:['we could order a pizza','we could order pizza','we could order some pizza']},
+  {t:'What shall we do after school?', h:'play basketball',
+   a:['we could play basketball','we could play basketball after school','we could go and play basketball','we could go and play basketball after school']},
+  {t:'What shall we buy for Mum?', h:'buy some flowers',
+   a:['we could buy some flowers','we could buy some flowers for mum','we could buy mum some flowers','we could buy flowers','we could buy flowers for mum']},
+  {t:'It\'s snowing! What shall we do?', h:'make a snowman',
+   a:['we could make a snowman','we could go and make a snowman','we could go out and make a snowman']}
+];
+EX5.forEach(it=>{
+  const s = it.a[0]; it.full = s.charAt(0).toUpperCase()+s.slice(1)+'.';
+  it.c = 'Ответ на What shall we…? — это идея: We could + '+it.h.split(' ')[0]+'. Без to, без -s, без -ing.';
+});
+
+/* ---------- СЧЁТ ---------- */
+const total = EX1.length+EX2.length+EX3.length+EX4.length+EX5.length;
+let done = 0, right = 0;
+const scoreEl = document.getElementById('score');
+function upd(){
+  scoreEl.textContent = right+' / '+done+' из '+total;
+  const f = document.getElementById('final');
+  if(done===total){
+    const p = Math.round(right/total*100);
+    const msg = p>=90 ? 'Отлично! Ты уверенно используешь could.' : p>=70 ? 'Хорошо! Перечитай правило — и будет отлично.' : 'Стоит ещё раз прочитать правило и пройти тренажёр заново.';
+    f.innerHTML = '<b>Итог: '+right+' из '+total+' ('+p+'%)</b><br>'+msg;
+  } else {
+    f.textContent = 'Ответь на все вопросы — здесь появится итог. Осталось: '+(total-done)+'.';
+  }
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function feedback(box, ok, correctText, comment){
+  box.className = 'fb ' + (ok?'ok':'bad');
+  box.innerHTML = (ok ? '<b>✅ Верно!</b>' : '<b>❌ Не совсем. Правильно: '+esc(correctText)+'</b>') + esc(comment);
+}
+
+/* ---------- ВЫБОР ВАРИАНТА ---------- */
+function choiceBlock(listId, items, getCorrectIdx, column){
+  const list = document.getElementById(listId);
+  items.forEach((it,i)=>{
+    const q = document.createElement('div'); q.className='q';
+    q.innerHTML = '<span class="num">'+(i+1)+'.</span>'+esc(it.t);
+    const opts = document.createElement('div'); opts.className='opts'+(column?' col':'');
+    const fb = document.createElement('div'); fb.className='fb';
+    const ci = getCorrectIdx(it);
+    it.opts.forEach((o,j)=>{
+      const b = document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.onclick = ()=>{
+        const ok = j===ci;
+        [...opts.children].forEach((x,k)=>{x.disabled=true; if(k===ci) x.classList.add('right');});
+        if(!ok) b.classList.add('wrong');
+        feedback(fb, ok, it.opts[ci], it.c);
+        done++; if(ok) right++; upd();
+      };
+      opts.appendChild(b);
+    });
+    q.appendChild(opts); q.appendChild(fb); list.appendChild(q);
+  });
+}
+
+/* ---------- ВВОД ТЕКСТА ---------- */
+function norm(s){
+  return s.toLowerCase().replace(/[’`]/g,"'").replace(/[.!?,"«»]/g,' ').replace(/\s+/g,' ').trim();
+}
+function hint(ans){
+  const a = ' '+norm(ans)+' ';
+  if(!/could/.test(a)) return 'В ответе должно быть could. ';
+  if(/could to /.test(a)) return 'После could не ставим to. ';
+  if(/coulds/.test(a)) return 'Could не меняется: никакого -s. ';
+  if(/could (is|are|am|will) /.test(a)) return 'После could не ставим is / are / will — нужно be или глагол в начальной форме. ';
+  if(/could [a-z]+ing /.test(a)) return 'После could — глагол в начальной форме, без -ing. ';
+  if(/could (went|made|played|watched|bought|ordered|visited|asked|cooked) /.test(a)) return 'После could не ставим прошедшее время — нужна начальная форма глагола. ';
+  if(/could [a-z]+s /.test(a)) return 'После could глагол без -s. ';
+  return '';
+}
+function typeBlock(listId, items, render){
+  const list = document.getElementById(listId);
+  items.forEach((it,i)=>{
+    const q = document.createElement('div'); q.className='q';
+    q.innerHTML = '<span class="num">'+(i+1)+'.</span>'+render(it);
+    const row = document.createElement('div'); row.className='row';
+    const inp = document.createElement('input'); inp.type='text'; inp.autocomplete='off'; inp.spellcheck=false;
+    inp.placeholder = 'Напиши ответ…';
+    const btn = document.createElement('button'); btn.className='check'; btn.textContent='Проверить';
+    const fb = document.createElement('div'); fb.className='fb';
+    const go = ()=>{
+      if(btn.disabled) return;
+      if(!inp.value.trim()){ inp.focus(); return; }
+      const ok = it.a.includes(norm(inp.value));
+      inp.classList.add(ok?'right':'wrong'); inp.disabled=true; btn.disabled=true;
+      feedback(fb, ok, it.full || it.a[0], (ok?'':hint(inp.value)) + it.c);
+      done++; if(ok) right++; upd();
+    };
+    btn.onclick = go;
+    inp.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+    row.appendChild(inp); row.appendChild(btn);
+    q.appendChild(row); q.appendChild(fb); list.appendChild(q);
+  });
+}
+
+/* ---------- СБОРКА ---------- */
+choiceBlock('ex1-list', EX1, it=>it.a, true);
+choiceBlock('ex2-list', EX2, it=>it.opts.indexOf(it.a), false);
+typeBlock('ex3-list', EX3, it=> esc(it.pre)+' <span class="gap">___</span> ('+it.verb+')'+(/^[.,!?]/.test(it.post)?'':' ')+esc(it.post));
+choiceBlock('ex4-list', EX4, it=>it.a, true);
+typeBlock('ex5-list', EX5, it=>'<span class="en">'+esc(it.t)+'</span> <span class="hintw">('+esc(it.h)+')</span>');
+
+document.getElementById('reset').onclick = ()=>{ location.reload(); window.scrollTo(0,0); };
+upd();
+</script>
+</body>
+</html>
